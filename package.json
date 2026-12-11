@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Toko online batik, kebaya & lurik dengan virtual try-on (Coba Pakai). Dibangun untuk HackTheFashion Global'26.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"warungbatik","scripts":{"start":"node server.js"},"version":"1.0.0"}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WarungBatik — Toko Batik, Kebaya &amp; Lurik Online</title>
+<meta name="description" content="WarungBatik: belanja batik, kebaya dan lurik asli Indonesia. Coba pakai dulu lewat foto (AI try-on) sebelum beli.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/">🧵 Warung<span>Batik</span></a>
+    <nav class="topnav">
+      <a href="#katalog">Katalog</a>
+      <a href="#cara">Cara Belanja</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <button id="cartBtn" class="cart-btn" type="button">🛒 Keranjang <span id="cartCount" class="cart-count">0</span></button>
+  </div>
+  <div class="promo">Gratis ongkir untuk belanja di atas Rp300.000 &nbsp;•&nbsp; Coba pakai dulu sebelum beli — gratis</div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Toko batik online • Sejak 2026 • Yogyakarta</p>
+      <h1>Batik, kebaya &amp; lurik asli — coba pakai dulu, baru beli.</h1>
+      <p class="lede">Belanja kain warisan Indonesia tanpa ragu: unggah fotomu, lihat pakaian ini di badanmu lewat AI try-on, lalu masukkan ke keranjang. Tanpa antre, tanpa salah ukuran.</p>
+      <a class="btn primary" href="#katalog">Lihat Katalog ↓</a>
+    </div>
+    <div class="hero-card">
+      <p class="hero-card-title">Kenapa WarungBatik?</p>
+      <ul>
+        <li>👗 <b>Coba Pakai</b> — foto dirimu + AI try-on, gratis</li>
+        <li>🚚 <b>Gratis ongkir</b> di atas Rp300.000</li>
+        <li>🧵 <b>Pengrajin lokal</b> — batik tulis &amp; tenun lurik</li>
+        <li>💳 <b>Checkout simulasi</b> — demo hackathon, tanpa pembayaran</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="katalog">
+    <div class="section-head">
+      <h2>Katalog</h2>
+      <div class="filters" id="filters">
+        <button data-cat="Semua" class="chip active" type="button">Semua</button>
+        <button data-cat="Pria" class="chip" type="button">Pria</button>
+        <button data-cat="Wanita" class="chip" type="button">Wanita</button>
+      </div>
+    </div>
+    <p id="gridStatus" class="muted">Memuat produk…</p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="cara" class="howto">
+    <h2>Cara Belanja</h2>
+    <ol class="steps">
+      <li><b>1. Pilih produk</b><br>Pencet <b>Coba Pakai</b> untuk melihatnya di badanmu, atau langsung <b>+ Keranjang</b>.</li>
+      <li><b>2. Coba Pakai (opsional)</b><br>Unggah foto full-body, centang persetujuan, tunggu ~30–60 detik. Hasilnya gambar AI.</li>
+      <li><b>3. Checkout</b><br>Buka keranjang, isi nama &amp; alamat, pencet <b>Buat Pesanan</b>. Ini simulasi — tanpa pembayaran.</li>
+    </ol>
+  </section>
+
+  <section id="tentang" class="about">
+    <h2>Tentang WarungBatik</h2>
+    <p>WarungBatik adalah toko online kecil untuk batik, kebaya dan lurik dari pengrajin Yogyakarta dan Solo. Entri HackTheFashion Global'26 ini menunjukkan masa depan belanja warisan budaya: pelanggan bisa mencoba pakaian secara virtual sebelum membeli, sehingga retur berkurang dan pengrajin kecil bisa jualan online tanpa studio foto.</p>
+    <p class="muted">Foto produk dibuat dengan AI sebagai contoh katalog demo. Hasil “Coba Pakai” adalah gambar hasil AI (AI-generated) dan mungkin tidak 100% sama dengan aslinya.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>© 2026 WarungBatik — demo HackTheFashion Global'26</span>
+    <span class="muted">Checkout di sini adalah simulasi, tanpa pembayaran asli.</span>
+  </div>
+</footer>
+
+<!-- Keranjang (drawer) -->
+<aside id="cartDrawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h3>🛒 Keranjang Belanja</h3>
+    <button id="cartClose" class="icon-btn" type="button" aria-label="Tutup keranjang">✕</button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div id="cartSummary" class="cart-summary"></div>
+  <form id="checkoutForm" class="checkout">
+    <h4>Checkout — Simulasi</h4>
+    <p class="muted small">Tanpa pembayaran asli. Pesananmu hanya dicatat sebagai demo.</p>
+    <label>Nama lengkap <input name="name" required minlength="3" placeholder="cth: Sari Wulandari"></label>
+    <label>Alamat pengiriman <textarea name="address" required minlength="10" rows="2" placeholder="Jalan, RT/RW, kelurahan, kota, kode pos"></textarea></label>
+    <label>No. HP / WhatsApp (opsional) <input name="phone" inputmode="tel" placeholder="cth: 0812xxxxxxx"></label>
+    <button class="btn primary block" type="submit">Buat Pesanan</button>
+    <p id="orderMsg" class="msg"></p>
+  </form>
+  <div id="orderDone" class="order-done" hidden></div>
+</aside>
+<div id="drawerScrim" class="scrim" hidden></div>
+
+<!-- Coba Pakai (modal) -->
+<div id="tryonModal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="tryonTitle">Coba Pakai</h3>
+      <button id="tryonClose" class="icon-btn" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="tryon-body">
+      <img id="tryonProductImg" class="tryon-product-img" alt="Produk yang dicoba">
+      <p class="muted small">Unggah foto dirimu <b>full-body</b> (berdiri, seluruh badan terlihat). Foto di-downscale di browser sebelum dikirim dan metadata-nya dibuang.</p>
+      <label class="file-label">📷 Pilih foto diri <input id="tryonFile" type="file" accept="image/jpeg,image/png" hidden></label>
+      <img id="tryonPreview" class="tryon-preview" hidden alt="Pratinjau foto diri">
+      <label class="consent"><input id="tryonConsent" type="checkbox"> Saya berusia 18+ dan menyetujui foto saya dipakai untuk try-on virtual produk ini.</label>
+      <button id="tryonGo" class="btn primary block" type="button" disabled>Coba Pakai Sekarang</button>
+      <p id="tryonMsg" class="msg"></p>
+      <div id="tryonResult" class="tryon-result" hidden>
+        <p class="ai-label">✦ Hasil AI-generated — ilustrasi, bukan foto asli</p>
+        <div class="before-after">
+          <figure><img id="tryonBefore" alt="Foto sebelum"><figcaption>Sebelum</figcaption></figure>
+          <figure><img id="tryonAfter" alt="Hasil try-on"><figcaption>Sesudah (AI)</figcaption></figure>
+        </div>
+        <button id="tryonBuy" class="btn primary block" type="button">Beli Produk Ini — Tambah ke Keranjang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
